@@ -4,12 +4,53 @@
 
 ## Introduction:
 
-asdg
+`any`is like removing all the safety inspections- while we can build faster, but the program might collapse where `unknown` is like having an inspector checking everything before using.
 
-## Body Paragraphs
+## Why using `any` is bad decision
 
-sdg
+While using `any`, TypeScript stops checking entirely. But app may return error due to type mistake. for example below function will not work but types will not give an error-
 
-## Conclusion.
+```
+let data: any = "hello";
+data.toFixed(2);
+```
 
-asdg
+## Why using `unknown` is better
+
+unknown is will accept any value, but it'll force to check what it is. If we run the previous code, with `unknown` , it will not be compiled
+
+```
+let data: any = "hello";
+data.toFixed(2);
+```
+
+but it will run fine when we use `unknown` insstead
+
+```
+let data: unknown = "hello";
+if (typeof data === "string") {
+    console.log(data.toUpperCase());
+}
+```
+
+## Type Narrowing
+
+Type narrowing just means "checking the type before using it". Below is the example where narrowing is done to confirm the type before execution
+
+```
+function handleInput(input: unknown) {
+    if (typeof input === "string") {
+        return input.toLowerCase();
+    }
+
+    if (typeof input === "number") {
+        return input * 2;
+    }
+
+    return "I don't know what this is";
+}
+```
+
+## Conlusion
+
+Using `unknown` is always better than using `any`. It will need onoy one `if` statement but will be helpful in the long run.
